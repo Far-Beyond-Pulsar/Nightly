@@ -7,10 +7,10 @@ Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pu
 
 | Field | Value |
 |---|---|
-| Source commit | [7a7b54d7e5d292c0e1cc044ba76d0807ab5047a6](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/7a7b54d7e5d292c0e1cc044ba76d0807ab5047a6) |
-| Date | 2026-11-19 |
-| Message | `7a7b54d Script languages: shared ModuleBuilder, SCRIPT_LANGUAGES guide and /add-language skill (P6)` |
-| Workflow | [44548181772](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/44548181772) |
+| Source commit | [d91955f89182aff15fa7c774b8b62c5fd597aa1d](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/d91955f89182aff15fa7c774b8b62c5fd597aa1d) |
+| Date | 2026-11-23 |
+| Message | `d91955f Pin Plugin_Materials: graph registry in the engine state store` |
+| Workflow | [45219780944](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/45219780944) |
 
 ## 📦 Downloads
 
@@ -18,10 +18,10 @@ Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases
 
 | Platform | Archive |
 |---|---|
-| Windows x64 | `Pulsar-Native_x64_7a7b54d.zip` |
-| Windows ARM64 | `Pulsar-Native_arm64_7a7b54d.zip` |
-| Linux x64 | `Pulsar-Native_linux-x64_7a7b54d.zip` |
-| macOS ARM64 | `Pulsar-Native_macos-arm64_7a7b54d.zip` |
+| Windows x64 | `Pulsar-Native_x64_d91955f.zip` |
+| Windows ARM64 | `Pulsar-Native_arm64_d91955f.zip` |
+| Linux x64 | `Pulsar-Native_linux-x64_d91955f.zip` |
+| macOS ARM64 | `Pulsar-Native_macos-arm64_d91955f.zip` |
 
 > [!CAUTION]
 > These are **automated nightly builds** — they are **not** tested, validated, or
