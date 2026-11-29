@@ -127,7 +127,11 @@ jobs:
           else
             JOBS=4
           fi
-          cargo build --release -j "$JOBS"
+          # The editor loads the native modules' implementation libraries at run time and nothing links them, so
+          # a plain `cargo build` leaves them out. They must be built in the same invocation as the editor.
+          cargo build --release -j "$JOBS" \
+            -p pulsar_engine -p profiling_impl -p scenedb_impl -p pulsar_workspace_hack \
+            --features scenedb_impl/gpu
 
       - name: Package
         shell: bash
@@ -150,6 +154,17 @@ jobs:
             find "$BINDIR" -maxdepth 1 -type f \( -perm +111 -o -name '*.dylib' \) \
               -exec cp {} dist/ \;
           fi
+
+          # Every library links Rust's std dynamically, so it ships beside the executable.
+          LIBDIR="$(rustc --print target-libdir)"
+          if [ "$OS" = "Windows" ]; then LIBDIR="$(cygpath -u "$LIBDIR")"; fi
+          find "$LIBDIR" -maxdepth 1 -type f \
+            \( -name 'std-*.dll' -o -name 'libstd-*.so' -o -name 'libstd-*.dylib' \) -exec cp {} dist/ \;
+
+          # A package without these builds fine and then fails when it runs.
+          for lib in profiling_impl scenedb_impl std-; do
+            ls dist | grep -E "^(lib)?${lib}.*\.(dll|so|dylib)$" || { echo "::error::the package is missing ${lib}"; exit 1; }
+          done
 
           cd dist
           7z a -tzip "../Pulsar-Native_${{ matrix.archive_suffix }}_${{ needs.resolve.outputs.short }}.zip" ./*
