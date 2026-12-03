@@ -7,10 +7,10 @@ Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pu
 
 | Field | Value |
 |---|---|
-| Source commit | [19aa0734bed420105b8ab84b63c4f8d98b3459e1](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/19aa0734bed420105b8ab84b63c4f8d98b3459e1) |
+| Source commit | [8282aa0ad4a750250825ad63774d40ee2e581312](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/8282aa0ad4a750250825ad63774d40ee2e581312) |
 | Date | 2026-12-02 |
-| Message | `19aa073 Merge pull request #2152 from Far-Beyond-Pulsar/unify-shared-features` |
-| Workflow | [47023612944](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/47023612944) |
+| Message | `8282aa0 Release 0.3.0 (#2154)` |
+| Workflow | [47045372090](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/47045372090) |
 
 ## 📦 Downloads
 
@@ -18,10 +18,10 @@ Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases
 
 | Platform | Archive |
 |---|---|
-| Windows x64 | `Pulsar-Native_x64_19aa073.zip` |
-| Windows ARM64 | `Pulsar-Native_arm64_19aa073.zip` |
-| Linux x64 | `Pulsar-Native_linux-x64_19aa073.zip` |
-| macOS ARM64 | `Pulsar-Native_macos-arm64_19aa073.app.zip` |
+| Windows x64 | `Pulsar-Native_x64_8282aa0.zip` |
+| Windows ARM64 | `Pulsar-Native_arm64_8282aa0.zip` |
+| Linux x64 | `Pulsar-Native_linux-x64_8282aa0.zip` |
+| macOS ARM64 | `Pulsar-Native_macos-arm64_8282aa0.app.zip` |
 
 Keep the files of an archive together: the editor does not start without the libraries
 beside it. `SHA256SUMS` on each release lists the archives' hashes.
