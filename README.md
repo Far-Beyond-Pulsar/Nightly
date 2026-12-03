@@ -1,16 +1,16 @@
 # ⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️
-#    ⚠️  THIS IS A NIGHTLY BUILD REPOSITORY
-#    ⚠️  DO NOT USE FOR PRODUCTION
+#    ⚠️  THIS IS A NIGHTLY BUILD REPOSITORY  ⚠️
+#    ⚠️  DO NOT USE FOR PRODUCTION            ⚠️
 # ⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️
 
 Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pulsar/Pulsar-Native).
 
 | Field | Value |
 |---|---|
-| Source commit | [2a2358c750f4a748ae2d788a8106ce35e17ec525](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/2a2358c750f4a748ae2d788a8106ce35e17ec525) |
-| Date | 2026-11-23 |
-| Message | `2a2358c BUILD_LESSONS: what breaks a plugin on a library rebuild, the fuzzy renamer, per-image registries, cache sizing, optional platforms` |
-| Workflow | [45439643906](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/45439643906) |
+| Source commit | [b87b38ffa1df1f4bf37a6046bd2e14ef77a25bdd](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/b87b38ffa1df1f4bf37a6046bd2e14ef77a25bdd) |
+| Date | 2026-12-02 |
+| Message | `b87b38f Merge pull request #2150 from Far-Beyond-Pulsar/alpha-readiness` |
+| Workflow | [47000878293](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/47000878293) |
 
 ## 📦 Downloads
 
@@ -18,10 +18,13 @@ Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases
 
 | Platform | Archive |
 |---|---|
-| Windows x64 | `Pulsar-Native_x64_2a2358c.zip` |
-| Windows ARM64 | `Pulsar-Native_arm64_2a2358c.zip` |
-| Linux x64 | `Pulsar-Native_linux-x64_2a2358c.zip` |
-| macOS ARM64 | `Pulsar-Native_macos-arm64_2a2358c.zip` |
+| Windows x64 | `Pulsar-Native_x64_b87b38f.zip` |
+| Windows ARM64 | `Pulsar-Native_arm64_b87b38f.zip` |
+| Linux x64 | `Pulsar-Native_linux-x64_b87b38f.zip` |
+| macOS ARM64 | `Pulsar-Native_macos-arm64_b87b38f.app.zip` |
+
+Keep the files of an archive together: the editor does not start without the libraries
+beside it. `SHA256SUMS` on each release lists the archives' hashes.
 
 > [!CAUTION]
 > These are **automated nightly builds** — they are **not** tested, validated, or
