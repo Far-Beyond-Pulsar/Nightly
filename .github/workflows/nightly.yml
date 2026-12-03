@@ -180,7 +180,9 @@ jobs:
               ;;
           esac
 
+      # Windows ARM64 is cross-built on an x86_64 runner, which cannot run it.
       - name: Check the package loads
+        if: matrix.target != 'aarch64-pc-windows-msvc'
         working-directory: code
         shell: bash
         run: |
