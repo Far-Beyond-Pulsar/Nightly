@@ -7,10 +7,10 @@ Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pu
 
 | Field | Value |
 |---|---|
-| Source commit | [230df0f5366f69ef3863d80a96e667288277f843](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/230df0f5366f69ef3863d80a96e667288277f843) |
-| Date | 2026-12-08 |
-| Message | `230df0f Re-pin meshes and Helio: ray scene stutter fix, finer frame profiling` |
-| Workflow | [48117444002](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/48117444002) |
+| Source commit | [eddac3b3506481627bbc4784f9de54bf54d18392](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/eddac3b3506481627bbc4784f9de54bf54d18392) |
+| Date | 2026-12-09 |
+| Message | `eddac3b Update meshes` |
+| Workflow | [48387621017](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/48387621017) |
 
 ## 📦 Downloads
 
@@ -18,10 +18,10 @@ Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases
 
 | Platform | Archive |
 |---|---|
-| Windows x64 | `Pulsar-Native_x64_230df0f.zip` |
-| Windows ARM64 | `Pulsar-Native_arm64_230df0f.zip` |
-| Linux x64 | `Pulsar-Native_linux-x64_230df0f.zip` |
-| macOS ARM64 | `Pulsar-Native_macos-arm64_230df0f.app.zip` |
+| Windows x64 | `Pulsar-Native_x64_eddac3b.zip` |
+| Windows ARM64 | `Pulsar-Native_arm64_eddac3b.zip` |
+| Linux x64 | `Pulsar-Native_linux-x64_eddac3b.zip` |
+| macOS ARM64 | `Pulsar-Native_macos-arm64_eddac3b.app.zip` |
 
 Keep the files of an archive together: the editor does not start without the libraries
 beside it. `SHA256SUMS` on each release lists the archives' hashes.
