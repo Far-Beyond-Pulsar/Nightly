@@ -7,10 +7,10 @@ Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pu
 
 | Field | Value |
 |---|---|
-| Source commit | [eddac3b3506481627bbc4784f9de54bf54d18392](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/eddac3b3506481627bbc4784f9de54bf54d18392) |
-| Date | 2026-12-09 |
-| Message | `eddac3b Update meshes` |
-| Workflow | [48387621017](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/48387621017) |
+| Source commit | [10250dd5ca7967a8d5d837c868ec23e41cbbff66](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/10250dd5ca7967a8d5d837c868ec23e41cbbff66) |
+| Date | 2026-12-12 |
+| Message | `10250dd Merge pull request #2340 from CatzPop/ci/2284-fmt-pie` |
+| Workflow | [49026814493](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/49026814493) |
 
 ## 📦 Downloads
 
@@ -18,10 +18,10 @@ Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases
 
 | Platform | Archive |
 |---|---|
-| Windows x64 | `Pulsar-Native_x64_eddac3b.zip` |
-| Windows ARM64 | `Pulsar-Native_arm64_eddac3b.zip` |
-| Linux x64 | `Pulsar-Native_linux-x64_eddac3b.zip` |
-| macOS ARM64 | `Pulsar-Native_macos-arm64_eddac3b.app.zip` |
+| Windows x64 | `Pulsar-Native_x64_10250dd.zip` |
+| Windows ARM64 | `Pulsar-Native_arm64_10250dd.zip` |
+| Linux x64 | `Pulsar-Native_linux-x64_10250dd.zip` |
+| macOS ARM64 | `Pulsar-Native_macos-arm64_10250dd.app.zip` |
 
 Keep the files of an archive together: the editor does not start without the libraries
 beside it. `SHA256SUMS` on each release lists the archives' hashes.
