@@ -7,10 +7,10 @@ Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pu
 
 | Field | Value |
 |---|---|
-| Source commit | [10250dd5ca7967a8d5d837c868ec23e41cbbff66](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/10250dd5ca7967a8d5d837c868ec23e41cbbff66) |
-| Date | 2026-12-12 |
-| Message | `10250dd Merge pull request #2340 from CatzPop/ci/2284-fmt-pie` |
-| Workflow | [49026814493](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/49026814493) |
+| Source commit | [5a346375a676a80958eeae81074c53a9c89d9f7c](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/5a346375a676a80958eeae81074c53a9c89d9f7c) |
+| Date | 2026-12-13 |
+| Message | `5a34637 Update wgpui-component` |
+| Workflow | [49160257890](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/49160257890) |
 
 ## 📦 Downloads
 
@@ -18,10 +18,10 @@ Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases
 
 | Platform | Archive |
 |---|---|
-| Windows x64 | `Pulsar-Native_x64_10250dd.zip` |
-| Windows ARM64 | `Pulsar-Native_arm64_10250dd.zip` |
-| Linux x64 | `Pulsar-Native_linux-x64_10250dd.zip` |
-| macOS ARM64 | `Pulsar-Native_macos-arm64_10250dd.app.zip` |
+| Windows x64 | `Pulsar-Native_x64_5a34637.zip` |
+| Windows ARM64 | `Pulsar-Native_arm64_5a34637.zip` |
+| Linux x64 | `Pulsar-Native_linux-x64_5a34637.zip` |
+| macOS ARM64 | `Pulsar-Native_macos-arm64_5a34637.app.zip` |
 
 Keep the files of an archive together: the editor does not start without the libraries
 beside it. `SHA256SUMS` on each release lists the archives' hashes.
