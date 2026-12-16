@@ -7,10 +7,10 @@ Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pu
 
 | Field | Value |
 |---|---|
-| Source commit | [d96044b028bfeaae63f1433d2d1cdce8310407a4](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/d96044b028bfeaae63f1433d2d1cdce8310407a4) |
-| Date | 2026-12-14 |
-| Message | `d96044b Expand agent tools and project device settings` |
-| Workflow | [49694987124](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/49694987124) |
+| Source commit | [a69d2c8089208414817b06ff0e3c6c1875640d50](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/a69d2c8089208414817b06ff0e3c6c1875640d50) |
+| Date | 2026-12-16 |
+| Message | `a69d2c8 Merge pull request #2146 from Far-Beyond-Pulsar/render/r6-direct-light` |
+| Workflow | [49845987206](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/49845987206) |
 
 ## 📦 Downloads
 
@@ -18,10 +18,10 @@ Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases
 
 | Platform | Archive |
 |---|---|
-| Windows x64 | `Pulsar-Native_x64_d96044b.zip` |
-| Windows ARM64 | `Pulsar-Native_arm64_d96044b.zip` |
-| Linux x64 | `Pulsar-Native_linux-x64_d96044b.zip` |
-| macOS ARM64 | `Pulsar-Native_macos-arm64_d96044b.app.zip` |
+| Windows x64 | `Pulsar-Native_x64_a69d2c8.zip` |
+| Windows ARM64 | `Pulsar-Native_arm64_a69d2c8.zip` |
+| Linux x64 | `Pulsar-Native_linux-x64_a69d2c8.zip` |
+| macOS ARM64 | `Pulsar-Native_macos-arm64_a69d2c8.app.zip` |
 
 Keep the files of an archive together: the editor does not start without the libraries
 beside it. `SHA256SUMS` on each release lists the archives' hashes.
