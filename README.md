@@ -7,10 +7,10 @@ Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pu
 
 | Field | Value |
 |---|---|
-| Source commit | [7bcab5cfaea82b8c20c4c8a1b2b5b32bd5309468](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/7bcab5cfaea82b8c20c4c8a1b2b5b32bd5309468) |
+| Source commit | [d96044b028bfeaae63f1433d2d1cdce8310407a4](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/d96044b028bfeaae63f1433d2d1cdce8310407a4) |
 | Date | 2026-12-14 |
-| Message | `7bcab5c Defer the AI settings open past the chat panel's update, drop a stale std::fs allow-list entry (#2342)` |
-| Workflow | [49422687612](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/49422687612) |
+| Message | `d96044b Expand agent tools and project device settings` |
+| Workflow | [49694987124](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/49694987124) |
 
 ## 📦 Downloads
 
@@ -18,10 +18,10 @@ Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases
 
 | Platform | Archive |
 |---|---|
-| Windows x64 | `Pulsar-Native_x64_7bcab5c.zip` |
-| Windows ARM64 | `Pulsar-Native_arm64_7bcab5c.zip` |
-| Linux x64 | `Pulsar-Native_linux-x64_7bcab5c.zip` |
-| macOS ARM64 | `Pulsar-Native_macos-arm64_7bcab5c.app.zip` |
+| Windows x64 | `Pulsar-Native_x64_d96044b.zip` |
+| Windows ARM64 | `Pulsar-Native_arm64_d96044b.zip` |
+| Linux x64 | `Pulsar-Native_linux-x64_d96044b.zip` |
+| macOS ARM64 | `Pulsar-Native_macos-arm64_d96044b.app.zip` |
 
 Keep the files of an archive together: the editor does not start without the libraries
 beside it. `SHA256SUMS` on each release lists the archives' hashes.
