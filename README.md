@@ -7,10 +7,10 @@ Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pu
 
 | Field | Value |
 |---|---|
-| Source commit | [04243cfdea8e77e67bead7b6cce4e2cc8d6fc18a](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/04243cfdea8e77e67bead7b6cce4e2cc8d6fc18a) |
-| Date | 2026-12-16 |
-| Message | `04243cf Multi-user level editing: shared session, presence (cameras, carets, outlines), streamed drags; per-participant selection outline; re-pin submodules` |
-| Workflow | [50047884270](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/50047884270) |
+| Source commit | [8c260c2359eef969065e20940f90ec144d2f5b78](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/8c260c2359eef969065e20940f90ec144d2f5b78) |
+| Date | 2026-12-18 |
+| Message | `8c260c2 Keep drag frames on the lossy lane and merge wires by pin` |
+| Workflow | [50288196910](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/50288196910) |
 
 ## 📦 Downloads
 
@@ -18,10 +18,10 @@ Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases
 
 | Platform | Archive |
 |---|---|
-| Windows x64 | `Pulsar-Native_x64_04243cf.zip` |
-| Windows ARM64 | `Pulsar-Native_arm64_04243cf.zip` |
-| Linux x64 | `Pulsar-Native_linux-x64_04243cf.zip` |
-| macOS ARM64 | `Pulsar-Native_macos-arm64_04243cf.app.zip` |
+| Windows x64 | `Pulsar-Native_x64_8c260c2.zip` |
+| Windows ARM64 | `Pulsar-Native_arm64_8c260c2.zip` |
+| Linux x64 | `Pulsar-Native_linux-x64_8c260c2.zip` |
+| macOS ARM64 | `Pulsar-Native_macos-arm64_8c260c2.app.zip` |
 
 Keep the files of an archive together: the editor does not start without the libraries
 beside it. `SHA256SUMS` on each release lists the archives' hashes.
