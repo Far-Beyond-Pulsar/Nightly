@@ -7,10 +7,10 @@ Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pu
 
 | Field | Value |
 |---|---|
-| Source commit | [8c260c2359eef969065e20940f90ec144d2f5b78](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/8c260c2359eef969065e20940f90ec144d2f5b78) |
+| Source commit | [3df84311449488b7bcd59f2579b260e64026cf7d](https://github.com/Far-Beyond-Pulsar/Pulsar-Native/commit/3df84311449488b7bcd59f2579b260e64026cf7d) |
 | Date | 2026-12-18 |
-| Message | `8c260c2 Keep drag frames on the lossy lane and merge wires by pin` |
-| Workflow | [50288196910](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/50288196910) |
+| Message | `3df8431 SceneDB: add the shared-read cost benchmark` |
+| Workflow | [50480223499](https://github.com/Far-Beyond-Pulsar/Nightly/actions/runs/50480223499) |
 
 ## 📦 Downloads
 
@@ -18,10 +18,10 @@ Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases
 
 | Platform | Archive |
 |---|---|
-| Windows x64 | `Pulsar-Native_x64_8c260c2.zip` |
-| Windows ARM64 | `Pulsar-Native_arm64_8c260c2.zip` |
-| Linux x64 | `Pulsar-Native_linux-x64_8c260c2.zip` |
-| macOS ARM64 | `Pulsar-Native_macos-arm64_8c260c2.app.zip` |
+| Windows x64 | `Pulsar-Native_x64_3df8431.zip` |
+| Windows ARM64 | `Pulsar-Native_arm64_3df8431.zip` |
+| Linux x64 | `Pulsar-Native_linux-x64_3df8431.zip` |
+| macOS ARM64 | `Pulsar-Native_macos-arm64_3df8431.app.zip` |
 
 Keep the files of an archive together: the editor does not start without the libraries
 beside it. `SHA256SUMS` on each release lists the archives' hashes.
