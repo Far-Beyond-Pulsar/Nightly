@@ -23,7 +23,6 @@ jobs:
       skip: ${{ steps.commit.outputs.skip }}
       sha: ${{ steps.commit.outputs.sha }}
       short: ${{ steps.commit.outputs.short }}
-      message: ${{ steps.commit.outputs.message }}
       date: ${{ steps.commit.outputs.date }}
     steps:
       - name: Fetch Pulsar-Native
@@ -41,7 +40,6 @@ jobs:
         run: |
           SHA="$(git -C code rev-parse HEAD)"
           SHORT="$(git -C code rev-parse --short HEAD)"
-          MSG="$(git -C code log --oneline -1)"
           DATE="$(git -C code log -1 --format=%cd --date=short)"
 
           if gh release view "nightly-$SHORT" --repo "${{ github.repository }}" > /dev/null 2>&1; then
@@ -53,7 +51,6 @@ jobs:
 
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
           echo "short=$SHORT" >> "$GITHUB_OUTPUT"
-          echo "message=$MSG" >> "$GITHUB_OUTPUT"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
 
       - name: Save commit log
@@ -79,7 +76,7 @@ jobs:
     uses: Far-Beyond-Pulsar/Pulsar-Native/.github/workflows/package-engine.yml@ci/linux-zig-glibc-2.28
     with:
       ref: ${{ needs.resolve.outputs.sha }}
-      relay: false
+      skip_relay: true
 
   # ── Collect, commit, and release (runs after ALL matrix jobs finish) ────
   # A platform that failed or never got a runner is left out; the others are still published.
