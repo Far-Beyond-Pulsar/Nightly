@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 6 * * *'
   workflow_dispatch:
+    inputs:
+      ref:
+        description: The Pulsar-Native branch to build. Only main is published.
+        type: string
+        default: main
 
 env:
   CARGO_TERM_COLOR: always
@@ -23,8 +28,10 @@ jobs:
     steps:
       - name: Fetch Pulsar-Native
         shell: bash
+        env:
+          REF: ${{ inputs.ref || 'main' }}
         run: |
-          git clone --recurse-submodules --depth=1 https://github.com/Far-Beyond-Pulsar/Pulsar-Native.git code
+          git clone --depth=1 --branch "$REF" https://github.com/Far-Beyond-Pulsar/Pulsar-Native.git code
 
       - name: Check for new commits since last nightly
         id: commit
@@ -64,143 +71,27 @@ jobs:
           name: commits
           path: commits.txt
 
-  # ── Build matrix: all platforms in parallel ──────────────────────────────
-  # Each platform is built and laid out by Pulsar-Native's scripts/package-release.sh, the same
-  # script its releases use, so a nightly and a release hold the same files. Only the asset names
-  # differ: Hubs already installed find nightlies by `Pulsar-Native_<token>_<commit>`.
+  # ── Build every platform ─────────────────────────────────────────────────
+  # Pulsar-Native's own packaging workflow, the one its releases use, so a nightly and a release hold
+  # the same files.
   build:
-    name: ${{ matrix.label }}
+    name: Build
     needs: resolve
     if: ${{ needs.resolve.outputs.skip != 'true' }}
-    timeout-minutes: 300
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - label: Windows x64
-            runner: windows-latest
-            target: x86_64-pc-windows-msvc
-            platform: windows-x86_64
-            asset_token: x64
-          - label: Windows ARM64
-            runner: windows-11-arm
-            target: aarch64-pc-windows-msvc
-            platform: windows-arm64
-            asset_token: arm64
-          - label: Linux x64
-            runner: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
-            platform: linux-x86_64
-            asset_token: linux-x64
-          - label: macOS ARM64
-            runner: macos-latest
-            target: aarch64-apple-darwin
-            platform: macos-arm64
-            asset_token: macos-arm64
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - name: Fetch Pulsar-Native
-        uses: actions/checkout@v4
-        with:
-          repository: Far-Beyond-Pulsar/Pulsar-Native
-          ref: ${{ needs.resolve.outputs.sha }}
-          submodules: recursive
-          path: code
-          persist-credentials: false
-
-      - name: Free disk space
-        if: runner.os == 'Linux'
-        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
-
-      # rust-toolchain.toml pins the toolchain; the target must be installed for that one.
-      - name: Install the target for the pinned toolchain
-        working-directory: code
-        shell: bash
-        run: rustup target add "${{ matrix.target }}"
-
-      - name: Install Linux dependencies
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            pkg-config libudev-dev libssl-dev libglib2.0-dev libgtk-3-dev \
-            libsoup-3.0-dev libjavascriptcoregtk-4.1-dev \
-            libxkbcommon-x11-0 libxkbcommon-x11-dev libasound2-dev \
-            libfontconfig1-dev clang libclang-dev cmake
-
-      - name: Install macOS dependencies
-        if: runner.os == 'macOS'
-        run: |
-          brew install cmake pkg-config openssl@3 protobuf
-          echo "OPENSSL_DIR=$(brew --prefix openssl@3)" >> "$GITHUB_ENV"
-
-      # No shared-library SDK: it serves crates compiled from the Helio commit it was released at,
-      # also when the engine's pin has moved on without a version bump, and the build then fails
-      # (or silently links old code). Every crate is compiled from the source being built.
-      - name: Build and package
-        working-directory: code
-        shell: bash
-        env:
-          RUST_BACKTRACE: "1"
-        run: scripts/package-release.sh --target "${{ matrix.target }}" --platform "${{ matrix.platform }}" --out package
-
-      # One archive per platform under the nightly name: always a zip, `.app.zip` for the macOS app.
-      - name: Name the nightly archive
-        working-directory: code
-        shell: bash
-        env:
-          SHORT: ${{ needs.resolve.outputs.short }}
-          TARGET: ${{ matrix.target }}
-          PACKAGE: pulsar_engine-${{ matrix.platform }}
-          NAME: Pulsar-Native_${{ matrix.asset_token }}_${{ needs.resolve.outputs.short }}
-        run: |
-          mkdir nightly
-          case "$RUNNER_OS" in
-            Windows)
-              asset="$NAME.zip"
-              cp "package/$PACKAGE.zip" "nightly/$asset"
-              # Debug symbols of what ships, so a nightly's crash reports have names in them.
-              mkdir -p "symbols/$PACKAGE"
-              for binary in $(unzip -Z1 "nightly/$asset" | grep -E '\.(exe|dll)$'); do
-                stem=$(basename "${binary%.*}")
-                if [ -f "target/$TARGET/release/$stem.pdb" ]; then cp "target/$TARGET/release/$stem.pdb" "symbols/$PACKAGE/"; fi
-              done
-              if [ -n "$(ls "symbols/$PACKAGE")" ]; then (cd symbols && 7z a -tzip -bd "../nightly/$asset" "$PACKAGE" > /dev/null); fi
-              ;;
-            Linux)
-              # Released Hubs look for a nightly zip. `zip` keeps the executable permission.
-              asset="$NAME.zip"
-              mkdir unpacked
-              tar -xzf "package/$PACKAGE.tar.gz" -C unpacked
-              (cd unpacked && zip -qr "../nightly/$asset" .)
-              ;;
-            macOS)
-              asset="$NAME.app.zip"
-              cp "package/$PACKAGE.app.zip" "nightly/$asset"
-              ;;
-          esac
-
-      # Windows ARM64 is cross-built on an x86_64 runner, which cannot run it.
-      - name: Check the package loads
-        if: matrix.target != 'aarch64-pc-windows-msvc'
-        working-directory: code
-        shell: bash
-        run: |
-          for archive in nightly/*.zip; do scripts/smoke-release.sh "$archive"; done
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-${{ matrix.asset_token }}
-          path: code/nightly/*.zip
-          if-no-files-found: error
+    permissions:
+      contents: read
+    uses: Far-Beyond-Pulsar/Pulsar-Native/.github/workflows/package-engine.yml@ci/linux-zig-glibc-2.28
+    with:
+      ref: ${{ needs.resolve.outputs.sha }}
+      relay: false
 
   # ── Collect, commit, and release (runs after ALL matrix jobs finish) ────
+  # A platform that failed or never got a runner is left out; the others are still published.
   publish:
     name: Publish nightly
     runs-on: ubuntu-latest
     needs: [resolve, build]
-    if: ${{ always() && needs.resolve.outputs.skip != 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.skip != 'true' && github.ref == 'refs/heads/main' && (inputs.ref || 'main') == 'main' }}
     steps:
       - name: Checkout Nightly repo
         uses: actions/checkout@v4
@@ -210,10 +101,35 @@ jobs:
         with:
           path: _artifacts
 
+      # Hubs find a nightly as `Pulsar-Native_<token>_<commit>`, always a zip.
       - name: Gather zips and commit log
         shell: bash
+        env:
+          SHORT: ${{ needs.resolve.outputs.short }}
         run: |
-          find _artifacts -name '*.zip' -exec cp {} . \;
+          while read -r platform token; do
+            package="_artifacts/release-engine-$platform/pulsar_engine-$platform"
+            name="Pulsar-Native_${token}_$SHORT"
+            if [ -f "$package.zip" ]; then
+              cp "$package.zip" "$name.zip"
+            elif [ -f "$package.app.zip" ]; then
+              cp "$package.app.zip" "$name.app.zip"
+            elif [ -f "$package.tar.gz" ]; then
+              # `zip` keeps the executable permission.
+              mkdir "_artifacts/$name"
+              tar -xzf "$package.tar.gz" -C "_artifacts/$name"
+              (cd "_artifacts/$name" && zip -qr "$GITHUB_WORKSPACE/$name.zip" .)
+            else
+              echo "::warning::no build for $platform, left out of this nightly"
+            fi
+          done <<'PLATFORMS'
+          windows-x86_64 x64
+          windows-arm64 arm64
+          linux-x86_64 linux-x64
+          linux-arm64 linux-arm64
+          macos-arm64 macos-arm64
+          macos-x86_64 macos-x64
+          PLATFORMS
           sha256sum -- *.zip > SHA256SUMS
           if [ -f _artifacts/commits/commits.txt ]; then
             cp _artifacts/commits/commits.txt ./
@@ -251,14 +167,16 @@ jobs:
 
           ## 📦 Downloads
 
-          Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases) for archives.
+          Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases) for archives. A platform whose build failed is missing from that night's release.
 
           | Platform | Archive |
           |---|---|
           | Windows x64 | \`Pulsar-Native_x64_${{ needs.resolve.outputs.short }}.zip\` |
           | Windows ARM64 | \`Pulsar-Native_arm64_${{ needs.resolve.outputs.short }}.zip\` |
           | Linux x64 | \`Pulsar-Native_linux-x64_${{ needs.resolve.outputs.short }}.zip\` |
+          | Linux ARM64 | \`Pulsar-Native_linux-arm64_${{ needs.resolve.outputs.short }}.zip\` |
           | macOS ARM64 | \`Pulsar-Native_macos-arm64_${{ needs.resolve.outputs.short }}.app.zip\` |
+          | macOS x64 | \`Pulsar-Native_macos-x64_${{ needs.resolve.outputs.short }}.app.zip\` |
 
           Keep the files of an archive together: the editor does not start without the libraries
           beside it. \`SHA256SUMS\` on each release lists the archives' hashes.
@@ -343,8 +261,5 @@ jobs:
             --title "Nightly ${{ needs.resolve.outputs.short }}" \
             --notes "$NOTES" \
             --prerelease \
-            Pulsar-Native_x64_${{ needs.resolve.outputs.short }}.zip \
-            Pulsar-Native_arm64_${{ needs.resolve.outputs.short }}.zip \
-            Pulsar-Native_linux-x64_${{ needs.resolve.outputs.short }}.zip \
-            Pulsar-Native_macos-arm64_${{ needs.resolve.outputs.short }}.app.zip \
+            Pulsar-Native_*.zip \
             SHA256SUMS
