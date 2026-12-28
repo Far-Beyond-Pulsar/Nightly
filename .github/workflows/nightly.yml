@@ -14,11 +14,15 @@ env:
   CARGO_TERM_COLOR: always
   CARGO_NET_RETRY: 3
 
+permissions:
+  contents: read
+
 jobs:
   # ── Record upstream commit (single source of truth for all matrix jobs) ──
   resolve:
     name: Resolve commit
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       skip: ${{ steps.commit.outputs.skip }}
       sha: ${{ steps.commit.outputs.sha }}
@@ -71,8 +75,6 @@ jobs:
     name: Build
     needs: resolve
     if: ${{ needs.resolve.outputs.skip != 'true' }}
-    permissions:
-      contents: read
     uses: Far-Beyond-Pulsar/Pulsar-Native/.github/workflows/package-engine.yml@ci/linux-zig-glibc-2.28
     with:
       ref: ${{ needs.resolve.outputs.sha }}
@@ -83,6 +85,9 @@ jobs:
   publish:
     name: Publish nightly
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
     needs: [resolve, build]
     if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.skip != 'true' && github.ref == 'refs/heads/main' && (inputs.ref || 'main') == 'main' }}
     steps:
