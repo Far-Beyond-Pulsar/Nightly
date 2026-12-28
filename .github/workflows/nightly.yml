@@ -128,7 +128,6 @@ jobs:
           linux-x86_64 linux-x64
           linux-arm64 linux-arm64
           macos-arm64 macos-arm64
-          macos-x86_64 macos-x64
           PLATFORMS
           sha256sum -- *.zip > SHA256SUMS
           if [ -f _artifacts/commits/commits.txt ]; then
@@ -176,7 +175,6 @@ jobs:
           | Linux x64 | \`Pulsar-Native_linux-x64_${{ needs.resolve.outputs.short }}.zip\` |
           | Linux ARM64 | \`Pulsar-Native_linux-arm64_${{ needs.resolve.outputs.short }}.zip\` |
           | macOS ARM64 | \`Pulsar-Native_macos-arm64_${{ needs.resolve.outputs.short }}.app.zip\` |
-          | macOS x64 | \`Pulsar-Native_macos-x64_${{ needs.resolve.outputs.short }}.app.zip\` |
 
           Keep the files of an archive together: the editor does not start without the libraries
           beside it. \`SHA256SUMS\` on each release lists the archives' hashes.
