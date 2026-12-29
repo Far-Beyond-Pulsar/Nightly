@@ -63,7 +63,7 @@ jobs:
         run: git log --oneline -30 > ../commits.txt
 
       - name: Upload commit log
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: commits
           path: commits.txt
@@ -75,10 +75,10 @@ jobs:
     name: Build
     needs: resolve
     if: ${{ needs.resolve.outputs.skip != 'true' }}
-    uses: Far-Beyond-Pulsar/Pulsar-Native/.github/workflows/package-engine.yml@ci/linux-zig-glibc-2.28
+    uses: Far-Beyond-Pulsar/Pulsar-Native/.github/workflows/package-engine.yml@main
     with:
       ref: ${{ needs.resolve.outputs.sha }}
-      skip_relay: true
+      build_relay: false
 
   # ── Collect, commit, and release (runs after ALL matrix jobs finish) ────
   # A platform that failed or never got a runner is left out; the others are still published.
@@ -92,10 +92,10 @@ jobs:
     if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.skip != 'true' && github.ref == 'refs/heads/main' && (inputs.ref || 'main') == 'main' }}
     steps:
       - name: Checkout Nightly repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: _artifacts
 
@@ -105,28 +105,23 @@ jobs:
         env:
           SHORT: ${{ needs.resolve.outputs.short }}
         run: |
-          while read -r platform token; do
-            package="_artifacts/release-engine-$platform/pulsar_engine-$platform"
-            name="Pulsar-Native_${token}_$SHORT"
+          for artifact in _artifacts/release-engine-*; do
+            platform="${artifact#_artifacts/release-engine-}"
+            # windows-x86_64 is `x64`, linux-x86_64 is `linux-x64`.
+            token="${platform#windows-}"
+            name="Pulsar-Native_${token/x86_64/x64}_$SHORT"
+            package="$artifact/pulsar_engine-$platform"
             if [ -f "$package.zip" ]; then
               cp "$package.zip" "$name.zip"
             elif [ -f "$package.app.zip" ]; then
               cp "$package.app.zip" "$name.app.zip"
-            elif [ -f "$package.tar.gz" ]; then
+            else
               # `zip` keeps the executable permission.
               mkdir "_artifacts/$name"
               tar -xzf "$package.tar.gz" -C "_artifacts/$name"
               (cd "_artifacts/$name" && zip -qr "$GITHUB_WORKSPACE/$name.zip" .)
-            else
-              echo "::warning::no build for $platform, left out of this nightly"
             fi
-          done <<'PLATFORMS'
-          windows-x86_64 x64
-          windows-arm64 arm64
-          linux-x86_64 linux-x64
-          linux-arm64 linux-arm64
-          macos-arm64 macos-arm64
-          PLATFORMS
+          done
           sha256sum -- *.zip > SHA256SUMS
           if [ -f _artifacts/commits/commits.txt ]; then
             cp _artifacts/commits/commits.txt ./
