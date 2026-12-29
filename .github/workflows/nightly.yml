@@ -121,6 +121,13 @@ jobs:
               tar -xzf "$package.tar.gz" -C "_artifacts/$name"
               (cd "_artifacts/$name" && zip -qr "$GITHUB_WORKSPACE/$name.zip" .)
             fi
+            # Debug symbols of what ships, so a nightly's crash reports have names in them (Windows only).
+            symbols="_artifacts/symbols-engine-$platform"
+            if [ -d "$symbols" ]; then
+              mkdir -p "_artifacts/symbols/pulsar_engine-$platform"
+              cp "$symbols"/*.pdb "_artifacts/symbols/pulsar_engine-$platform/"
+              (cd _artifacts/symbols && zip -qr "$GITHUB_WORKSPACE/$name.zip" "pulsar_engine-$platform")
+            fi
           done
           sha256sum -- *.zip > SHA256SUMS
           if [ -f _artifacts/commits/commits.txt ]; then
