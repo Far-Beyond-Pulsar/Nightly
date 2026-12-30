@@ -68,7 +68,7 @@ jobs:
           name: commits
           path: commits.txt
 
-  # ── Build every platform ─────────────────────────────────────────────────
+  # ── Build every platform but the Mac ─────────────────────────────────────────────────────────────────────────────────────
   # Pulsar-Native's own packaging workflow, the one its releases use, so a nightly and a release hold
   # the same files.
   build:
@@ -79,8 +79,8 @@ jobs:
     with:
       ref: ${{ needs.resolve.outputs.sha }}
       build_relay: false
-      # Often no Mac is free. retry-mac.yml adds the file later.
-      optional_platforms: macos-arm64
+      # Often no Mac is free, and that alone would fail this run. mac.yml adds the file to the release.
+      build_macos: false
 
   # ── Collect, commit, and release (runs after ALL matrix jobs finish) ────
   # A platform that failed or never got a runner is left out; the others are still published.

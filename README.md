@@ -7,7 +7,7 @@ Automated **nightly builds** of [Pulsar-Native](https://github.com/Far-Beyond-Pu
 
 ## 📦 Downloads
 
-Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases) for archives. Each release names the commit it was built from. A platform whose build failed is missing from that night's release. A missing Mac archive is tried again every three hours for two days.
+Browse the [Releases page](https://github.com/Far-Beyond-Pulsar/Nightly/releases) for archives. Each release names the commit it was built from. A platform whose build failed is missing from that night's release. The Mac archive is built after the others and added to the release later. When GitHub has no free Mac, the build is tried again every three hours for two days.
 
 | Platform | Archive |
 |---|---|
