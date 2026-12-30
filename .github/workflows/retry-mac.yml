@@ -72,7 +72,11 @@ jobs:
     needs: find
     if: ${{ needs.find.outputs.sha != '' }}
     runs-on: macos-latest
+    # No free Mac, or a build that fails, does not fail the run: the next one tries again.
+    continue-on-error: true
     timeout-minutes: 300
+    outputs:
+      package: ${{ steps.package.outputs.artifact-id }}
     env:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: "0"
@@ -102,7 +106,8 @@ jobs:
         shell: bash
         run: scripts/smoke-release.sh "release-artifacts/pulsar_engine-$PLATFORM.app.zip"
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - id: package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-engine-macos-arm64
           path: release-artifacts/
@@ -112,7 +117,7 @@ jobs:
   publish:
     name: Add the Mac file to the nightly
     needs: [find, build]
-    if: ${{ github.ref == 'refs/heads/main' }}
+    if: ${{ needs.build.outputs.package != '' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
