@@ -8,6 +8,8 @@ on:
   schedule:
     - cron: '23 */3 * * *'
   workflow_dispatch:
+  push:
+    branches: [claude/retry-mac-build-test]
 
 permissions:
   contents: read
