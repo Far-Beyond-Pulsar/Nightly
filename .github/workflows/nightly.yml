@@ -79,6 +79,8 @@ jobs:
     with:
       ref: ${{ needs.resolve.outputs.sha }}
       build_relay: false
+      # Often no Mac is free. retry-mac.yml adds the file later.
+      optional_platforms: macos-arm64
 
   # ── Collect, commit, and release (runs after ALL matrix jobs finish) ────
   # A platform that failed or never got a runner is left out; the others are still published.
