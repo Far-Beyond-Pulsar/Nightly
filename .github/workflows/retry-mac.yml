@@ -1,0 +1,141 @@
+name: Retry Mac build
+
+# GitHub often has no free Mac for a nightly: the job gives up after 15 minutes, and the release goes out
+# without its Mac file. This looks at the newest nightly every three hours, and if that file is missing it
+# builds only the Mac, at the same commit, and adds the file to the release.
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time. A build that runs is never cut off by the next try.
+concurrency:
+  group: retry-mac
+  cancel-in-progress: false
+
+env:
+  PLATFORM: macos-arm64
+
+jobs:
+  find:
+    name: Find a nightly without a Mac file
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.newest.outputs.tag }}
+      short: ${{ steps.newest.outputs.short }}
+      sha: ${{ steps.newest.outputs.sha }}
+    steps:
+      - name: Look at the newest nightly
+        id: newest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # After two days it is not the queue: the code of that commit does not build on a Mac.
+          MAX_AGE_HOURS: 48
+        run: |
+          release="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=10" \
+            --jq '[.[] | select(.draft | not) | select(.tag_name | startswith("nightly-"))][0] // empty')"
+          if [ -z "$release" ]; then
+            echo "No nightly to look at."
+            exit 0
+          fi
+          tag="$(jq -r .tag_name <<< "$release")"
+          short="${tag#nightly-}"
+          file="Pulsar-Native_${PLATFORM}_$short.app.zip"
+          if jq -e --arg file "$file" 'any(.assets[]; .name == $file and .state == "uploaded")' <<< "$release" > /dev/null; then
+            echo "$tag has its Mac file."
+            exit 0
+          fi
+          if jq -e --argjson hours "$MAX_AGE_HOURS" 'now - (.published_at | fromdate) > $hours * 3600' <<< "$release" > /dev/null; then
+            echo "$tag has no Mac file, but it is older than $MAX_AGE_HOURS hours. Leaving it."
+            exit 0
+          fi
+          sha="$(gh api "repos/Far-Beyond-Pulsar/Pulsar-Native/commits/$short" --jq .sha)"
+          echo "$tag has no Mac file. Building it from $sha."
+          {
+            echo "tag=$tag"
+            echo "short=$short"
+            echo "sha=$sha"
+          } >> "$GITHUB_OUTPUT"
+
+  # The Mac row of Pulsar-Native's package-engine.yml, with the actions and scripts of the commit itself.
+  # Calling that workflow would build every platform again.
+  build:
+    name: macos-arm64
+    needs: find
+    if: ${{ needs.find.outputs.sha != '' }}
+    runs-on: macos-latest
+    timeout-minutes: 300
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: "0"
+      CARGO_NET_RETRY: "10"
+      RUSTUP_MAX_RETRIES: "10"
+      TARGET: aarch64-apple-darwin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Far-Beyond-Pulsar/Pulsar-Native
+          ref: ${{ needs.find.outputs.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-build
+      - uses: ./.github/actions/setup-rust
+        with:
+          target: ${{ env.TARGET }}
+
+      - name: Build and package
+        shell: bash
+        env:
+          RUST_BACKTRACE: "1"
+        run: scripts/package-release.sh --target "$TARGET" --platform "$PLATFORM" --out release-artifacts
+
+      - name: Check the package loads
+        shell: bash
+        run: scripts/smoke-release.sh "release-artifacts/pulsar_engine-$PLATFORM.app.zip"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-engine-macos-arm64
+          path: release-artifacts/
+          if-no-files-found: error
+
+  # Only from main. A run on another branch builds and stops here.
+  publish:
+    name: Add the Mac file to the nightly
+    needs: [find, build]
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Download the Mac package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-engine-macos-arm64
+          path: package
+
+      - name: Add it to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.find.outputs.tag }}
+          SHORT: ${{ needs.find.outputs.short }}
+        run: |
+          file="Pulsar-Native_${PLATFORM}_$SHORT.app.zip"
+          mv "package/pulsar_engine-$PLATFORM.app.zip" "$file"
+
+          # The hashes go first: if the second upload fails, the file is still missing and the next run
+          # does both again.
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS --output old-sums
+          { grep -vF "  $file" old-sums || true; sha256sum -- "$file"; } > SHA256SUMS
+          cat SHA256SUMS
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber SHA256SUMS
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber "$file"
