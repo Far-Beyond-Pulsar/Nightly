@@ -1,0 +1,44 @@
+name: Prove the Mac fix (publishes nothing)
+
+on:
+  push:
+    branches: [claude/prove-mac-fix]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.what }}
+    runs-on: macos-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { what: main, sha: bf2db8fabdcd411d1d4b3a06eedc713ad56ec627 }
+          - { what: fix, sha: 395f394b5521389cb42dbe5d85c3dfc7eba2dafc }
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_INCREMENTAL: "0"
+      CARGO_NET_RETRY: "10"
+      RUSTUP_MAX_RETRIES: "10"
+      TARGET: aarch64-apple-darwin
+      PLATFORM: macos-arm64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Far-Beyond-Pulsar/Pulsar-Native
+          ref: ${{ matrix.sha }}
+          submodules: recursive
+          persist-credentials: false
+      - uses: ./.github/actions/setup-build
+      - uses: ./.github/actions/setup-rust
+        with:
+          target: ${{ env.TARGET }}
+      - name: Build and package
+        shell: bash
+        run: scripts/package-release.sh --target "$TARGET" --platform "$PLATFORM" --out release-artifacts
+      - name: Check the package loads
+        shell: bash
+        run: scripts/smoke-release.sh "release-artifacts/pulsar_engine-$PLATFORM.app.zip"
