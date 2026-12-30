@@ -1,0 +1,16 @@
+name: Test build_macos (cancelled once the jobs show)
+on:
+  push:
+    branches: [claude/test-without-mac]
+permissions:
+  contents: read
+jobs:
+  without:
+    uses: Far-Beyond-Pulsar/Pulsar-Native/.github/workflows/package-engine.yml@claude/nightly-without-mac
+    with:
+      build_macos: false
+      build_relay: false
+  default:
+    uses: Far-Beyond-Pulsar/Pulsar-Native/.github/workflows/package-engine.yml@claude/nightly-without-mac
+    with:
+      build_relay: false
